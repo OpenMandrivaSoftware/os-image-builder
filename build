@@ -1119,9 +1119,10 @@ if [ "$CREATE_DEFAULT_USER" != "no" ]; then
 		echo 'omv:x:1001:1001::/home/omv:/bin/bash' >>$OURDIR/$ROOTDIR/etc/passwd
 		echo 'omv:$6$rG3bQ92hkTNubV1p$5qPB9FoXBhNcSE1FOklCoEDowveAgjSf2cHYVwCENZaWtgpFQaRRRN5Ihwd8nuaKMdA1R1XouOasJ7u5dbiGt0:17302:0:99999:7:::' >>$OURDIR/$ROOTDIR/etc/shadow
 		echo 'omv:x:1001:' >>$OURDIR/$ROOTDIR/etc/group
+		echo 'omv:!::' >>$OURDIR/$ROOTDIR/etc/gshadow
 		# Add the omv user to important groups...
 		for group in audio dialout input lp lpadmin network render sambashare screen storage tty users video wheel; do
-			sed -i -e "s,$group:.*\$,&omv," $OURDIR/$ROOTDIR/etc/group
+			sed -i -e "s,$group:.*\$,&omv," $OURDIR/$ROOTDIR/etc/group $OURDIR/$ROOTDIR/etc/gshadow
 		done
 		cp -a $OURDIR/$ROOTDIR/etc/skel $OURDIR/$ROOTDIR/home/omv || mkdir -p $OURDIR/$ROOTDIR/home/omv
 		chown -R 1001:1001 $OURDIR/$ROOTDIR/home/omv
